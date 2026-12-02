@@ -299,3 +299,8 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .about-fab{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--night-2);color:var(--ink);border:1.5px solid var(--neon);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:13px;box-shadow:0 0 16px rgba(99,240,15,.35)}
 .about-fab-pic{width:32px;height:32px;border-radius:50%;background:var(--neon);color:var(--neon-ink);display:grid;place-items:center;font-size:12px;font-weight:800}
 @media (max-width:700px){.about-fab span:last-child{display:none}.about-fab{padding:6px}}
+.about-card{max-width:520px;max-height:92vh;overflow:auto}
+.about-info{text-align:left;background:var(--night);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:4px 0 16px;font-size:13.5px}
+.about-info b{display:block;color:#fff;margin-top:6px}
+.about-info p{margin:4px 0 8px!important;font-size:13px}
+.about-info a{color:var(--blue);text-decoration:underline}
