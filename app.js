@@ -114,7 +114,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#menuList a')) closeAll();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-$('#signupForm').addEventListener('submit', e => { e.preventDefault(); closeAll(); ss.set('hnb_joined', 1); clearTimeout(againTimer); toast('Καλώς ήρθες! Το −25% ενεργοποιήθηκε (δείγμα)'); });
+$('#signupForm') && $('#signupForm').addEventListener('submit', e => { e.preventDefault(); closeAll(); ss.set('hnb_joined', 1); clearTimeout(againTimer); toast('Καλώς ήρθες! Το −25% ενεργοποιήθηκε (δείγμα)'); });
 // Το παράθυρο εγγραφής εμφανίζεται μόνο του, μία φορά ανά επίσκεψη
 // Παράθυρο εγγραφής: στην αρχή, και ξανά κατά την περιήγηση (έως 2 φορές ακόμα, 60″ μετά το κλείσιμο), εκτός αν έγινε εγγραφή
 const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };

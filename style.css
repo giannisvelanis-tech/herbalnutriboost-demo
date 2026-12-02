@@ -332,3 +332,17 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .offer-detail ul.g li::marker{color:var(--neon)}
 @media (max-width:900px){.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.offer-mini{display:none}}
+/* βήματα εγγραφής */
+#signupModal .modal-card{max-width:520px;max-height:94vh;overflow:auto;text-align:left}
+#signupModal h2,#signupModal .signup-top{text-align:center}
+#signupModal h2+p{text-align:center;margin-bottom:10px}
+.signup-steps{padding-left:22px;display:grid;gap:7px;font-size:14px;color:var(--ink);margin:6px 0 12px}
+.signup-steps li::marker{color:var(--neon);font-weight:800}
+.signup-steps a{color:var(--blue);text-decoration:underline}
+.sponsor{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sponsor span{background:var(--night);border:1.5px solid var(--neon);border-radius:10px;padding:6px 10px;font-size:13px}
+.sponsor b{color:var(--neon);font-size:15px;letter-spacing:.5px;margin-left:4px}
+.signup-pay{background:var(--night);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:10px}
+.signup-pay b{color:#fff}
+.signup-after{font-size:13px!important;margin-bottom:12px}
+.signup-after a{color:var(--neon)}
