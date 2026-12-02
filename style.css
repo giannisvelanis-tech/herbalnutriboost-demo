@@ -360,3 +360,4 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .light-choice{display:grid;gap:10px}
 .light-form{text-align:left;margin-top:4px}
 .light-form input{border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:var(--night-2);color:var(--ink)}
+[hidden]{display:none!important}
