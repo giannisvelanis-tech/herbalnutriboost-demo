@@ -84,8 +84,8 @@ function renderCart() {
       <button data-rm="${p.id}">Αφαίρεση</button></div>`; }).join('') + `
     <div class="cart-foot">
       <div class="row"><span>Σύνολο</span><b>${eur(total)}</b></div>
-      <div class="row save"><span>Με εγγραφή (−25%)</span><span>${eur(total - discBase * DISCOUNT)}</span></div>
-      <button class="btn btn-ghost" data-open-signup>Κάνε εγγραφή και κέρδισε ${eur(discBase * DISCOUNT)}</button>
+      ${discBase > 0 ? `<div class="row save"><span>Με εγγραφή (−25%)</span><span>${eur(total - discBase * DISCOUNT)}</span></div>
+      <button class="btn btn-ghost" data-open-signup>Κάνε εγγραφή και κέρδισε ${eur(discBase * DISCOUNT)}</button>` : `<div class="row" style="font-size:13px;color:var(--muted)"><span>Οι προσφορές έχουν ήδη την τιμή τους· το −25% ισχύει στα μεμονωμένα προϊόντα.</span></div>`}
       <button class="btn btn-primary" onclick="toast('Δείγμα: εδώ ανοίγει η πληρωμή')">Ολοκλήρωση παραγγελίας</button>
     </div>`;
 }
