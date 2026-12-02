@@ -24,6 +24,7 @@ const store = {
 };
 let cart = store.get();
 function addToCart(id, q = 1) {
+  if (!byId(id) || byId(id).price == null) { toast('Η τιμή του προϊόντος μπαίνει σύντομα'); return; }
   const it = cart.find(x => x.id === id);
   it ? it.q += q : cart.push({ id, q });
   store.set(cart); renderCart(); toast('Μπήκε στο καλάθι ✓');
@@ -82,8 +83,8 @@ const card = p => `
     <div class="body">
       <span class="cat">${catName(p.cat)}</span>
       <h3><a href="#/p/${p.id}">${p.name}</a></h3>${p.oos ? '<span class="oos">Εξαντλήθηκε</span>' : ''}
-      <div class="prices"><span class="now">${eur(p.price)}</span><span class="member">${eur(p.price * (1 - DISCOUNT))} με εγγραφή</span></div>
-      <button class="btn btn-primary" data-add="${p.id}">Στο καλάθι</button>
+      ${p.price == null ? '<div class="prices"><span class="member">Η τιμή μπαίνει σύντομα</span></div>' : `<div class="prices"><span class="now">${eur(p.price)}</span><span class="member">${eur(p.price * (1 - DISCOUNT))} με εγγραφή</span></div>`}
+      <button class="btn btn-primary" data-add="${p.id}"${p.price == null ? ' disabled style="opacity:.5"' : ''}>Στο καλάθι</button>
     </div>
   </article>`;
 
@@ -142,7 +143,7 @@ const band = `<section class="section signup-band">
 function home() {
   const tiles = CATS.map(c => { const first = inCat(c.slug)[0]; return `
     <a class="cat-tile" href="#/c/${c.slug}"><img src="${first.img}" alt=""><div><b>${c.name}</b><span>${inCat(c.slug).length} προϊόντα</span></div></a>`; }).join('');
-  const featured = ['4468', '4466', '166K', '0006', '0242', '3968', '486K', '538K'].map(byId).filter(Boolean);
+  const featured = ['4468', '4466', '166K', '0006', '0242', '3968', '486K', '508K'].map(byId).filter(Boolean);
   return `<div class="wrap">${hero()}
     <section class="section"><div class="section-head"><h2>Κατηγορίες</h2></div><div class="cat-grid">${tiles}</div></section>
     <section class="section"><div class="section-head"><h2>Τα πιο αγαπημένα</h2><a href="#/c/rofimata">Όλα τα ροφήματα →</a></div><div class="grid">${featured.map(card).join('')}</div></section>
@@ -176,7 +177,7 @@ function product(id) {
   // «Μαζί με αυτό»: προτάσεις από άλλες κατηγορίες, κάτω από το προϊόν
   const pairs = { rofimata: ['166K', '0006', '3968', '0242'], snacks: ['4468', '166K', '0006', '012K'], votana: ['0006', '4468', '2554', '1800'],
     aloi: ['166K', '4468', '0267', '173K'], athlitiki: ['403K', '1433', '486K', '3968'], ines: ['4468', '0006', '173K', '166K'],
-    simpliromata: ['4468', '0006', '0242', '1819'], hlskin: ['076K', '538K', '511K', '514K'], skin: ['076K', '538K', '0773', '2561'],
+    simpliromata: ['4468', '0006', '0242', '1819'], hlskin: ['076K', '513K', '511K', '514K'], skin: ['076K', '508K', '0773', '2561'],
     herbalaloe: ['0006', '514K', '2561', '2562'], dokimastiko: ['4468', '166K', '0006', '0M28'] };
   const rec = (pairs[p.cat] || []).filter(x => x !== p.id).map(byId).filter(Boolean).slice(0, 4);
   return `<div class="wrap">
@@ -187,8 +188,8 @@ function product(id) {
         <span class="card" style="display:inline;border:0;background:none;color:var(--leaf);font-weight:700;font-size:13px;text-transform:uppercase">${catName(p.cat)}</span>
         <h1>${p.name}</h1>
         <div class="price-box">
-          <div class="row"><span>Τιμή</span><b>${eur(p.price)}</b></div>
-          <div class="row member-row"><span>Με εγγραφή (−25%)</span><b>${eur(p.price * (1 - DISCOUNT))}</b></div>
+          ${p.price == null ? '<div class="row"><span>Τιμή</span><b>σύντομα</b></div>' : `<div class="row"><span>Τιμή</span><b>${eur(p.price)}</b></div>
+          <div class="row member-row"><span>Με εγγραφή (−25%)</span><b>${eur(p.price * (1 - DISCOUNT))}</b></div>`}
           <a href="#" data-open-signup>Δεν είσαι μέλος; Κάνε δωρεάν εγγραφή</a>
         </div>
         <div class="qty-row">
