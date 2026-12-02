@@ -161,9 +161,9 @@ const trust = `<div class="trust">
 </div>`;
 
 const band = `<section class="section signup-band">
-  <div><h2>Γίνε μέλος, κέρδισε σε κάθε αγορά</h2><p>Δωρεάν εγγραφή · έκπτωση σε όλα τα προϊόντα · πρώτος/η στις προσφορές</p></div>
-  <div class="big">−25%</div>
-  <button class="btn btn-primary" data-open-signup>Δωρεάν εγγραφή</button></section>`;
+  <div><h2>Γίνε μέλος, κέρδισε σε κάθε αγορά</h2><p>Εγγραφή με το πακέτο εγγραφής Herbalife · 25% έκπτωση σε όλα τα προϊόντα · πρώτος/η στις προσφορές</p></div>
+  <div class="band-pack"><img src="img/paketo-eggrafis.jpg" alt="Πακέτο εγγραφής Herbalife"><div class="big">−25%</div></div>
+  <button class="btn btn-primary" data-open-signup>Κάνε την εγγραφή σου</button></section>`;
 
 // ---------- σελίδες ----------
 function home() {
@@ -217,7 +217,7 @@ function product(id) {
         <div class="price-box">
           ${p.price == null ? '<div class="row"><span>Τιμή</span><b>σύντομα</b></div>' : `<div class="row"><span>Τιμή</span><b>${eur(p.price)}</b></div>
           <div class="row member-row"><span>Με εγγραφή (−25%)</span><b>${eur(p.price * (1 - DISCOUNT))}</b></div>`}
-          <a href="#" data-open-signup>Δεν είσαι μέλος; Κάνε δωρεάν εγγραφή</a>
+          <a href="#" data-open-signup>Δεν είσαι μέλος; Κάνε την εγγραφή σου</a>
         </div>
         <div class="qty-row">
           <div class="qty"><button data-q="-1" aria-label="Λιγότερο">−</button><span id="qtyN">1</span><button data-q="1" aria-label="Περισσότερο">+</button></div>

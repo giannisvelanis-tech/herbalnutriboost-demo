@@ -304,3 +304,13 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .about-info b{display:block;color:#fff;margin-top:6px}
 .about-info p{margin:4px 0 8px!important;font-size:13px}
 .about-info a{color:var(--blue);text-decoration:underline}
+/* πακέτο εγγραφής */
+.signup-top{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
+.signup-top .modal-badge{margin:0}
+.signup-pack{width:120px;height:120px;object-fit:cover;border-radius:16px;border:2px solid var(--neon);box-shadow:0 0 16px rgba(99,240,15,.35)}
+.band-pack{display:flex;align-items:center;gap:18px}
+.band-pack img{width:150px;height:150px;object-fit:cover;border-radius:18px;border:2px solid var(--neon)}
+.about-contact{display:grid;gap:4px;margin:0 0 14px;font-size:14px}
+.about-contact a{color:var(--neon);word-break:break-all}
+.about-story{font-size:14.5px;color:var(--ink)!important}
+@media (max-width:700px){.band-pack img{width:96px;height:96px}.signup-pack{width:90px;height:90px}}
