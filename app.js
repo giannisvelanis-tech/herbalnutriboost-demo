@@ -110,10 +110,15 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-cart-open]')) openPanel($('#cartDrawer'));
   if (e.target.closest('[data-open-signup]')) { e.preventDefault(); openPanel($('#signupModal')); }
   if (e.target.closest('[data-open-about]')) { e.preventDefault(); ss.set('hnb_about', 1); openPanel($('#aboutModal')); }
-  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal' || e.target.id === 'aboutModal') closeAll();
+  // Αν κλείσει τα βήματα εγγραφής χωρίς να γραφτεί → παράθυρο για τα στοιχεία του (μία φορά ανά επίσκεψη)
+  if ($('#signupModal').classList.contains('open') && (e.target.closest('#signupModal [data-close]') || e.target.id === 'signupModal' || e.target.id === 'scrim') && !ss.get('hnb_lead') && !ss.get('hnb_leadshown')) {
+    closeAll(); ss.set('hnb_leadshown', 1); setTimeout(() => { if (!anyOpen()) openPanel($('#leadModal')); }, 300); return;
+  }
+  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal' || e.target.id === 'aboutModal' || e.target.id === 'leadModal') closeAll();
   if (e.target.closest('#menuList a')) closeAll();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+$('#leadForm').addEventListener('submit', e => { e.preventDefault(); ss.set('hnb_lead', 1); ss.set('hnb_joined', 1); clearTimeout(againTimer); closeAll(); toast('Ευχαριστούμε! Θα σε πάρουμε σύντομα τηλέφωνο (δείγμα)'); });
 $('#signupForm') && $('#signupForm').addEventListener('submit', e => { e.preventDefault(); closeAll(); ss.set('hnb_joined', 1); clearTimeout(againTimer); toast('Καλώς ήρθες! Το −25% ενεργοποιήθηκε (δείγμα)'); });
 // Το παράθυρο εγγραφής εμφανίζεται μόνο του, μία φορά ανά επίσκεψη
 // Παράθυρο εγγραφής: στην αρχή, και ξανά κατά την περιήγηση (έως 2 φορές ακόμα, 60″ μετά το κλείσιμο), εκτός αν έγινε εγγραφή

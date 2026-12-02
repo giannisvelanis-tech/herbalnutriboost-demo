@@ -7,7 +7,7 @@
 <title>Herbalnutriboost — Δείγμα e-shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -95,6 +95,21 @@
   </div>
 </div>
 
+<div class="modal" id="leadModal" aria-hidden="true">
+  <div class="modal-card lead-card">
+    <button class="icon-btn modal-x" data-close aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="modal-badge">−25%</div>
+    <h2>Θες να σε βοηθήσουμε εμείς με την εγγραφή;</h2>
+    <p>Άφησε τα στοιχεία σου και θα επικοινωνήσουμε μαζί σου για να κάνουμε μαζί την εγγραφή και να παίρνεις τα προϊόντα με 25% έκπτωση.</p>
+    <form id="leadForm">
+      <input required placeholder="Ονοματεπώνυμο" autocomplete="name">
+      <input required type="tel" placeholder="Κινητό" autocomplete="tel">
+      <input type="email" placeholder="Email (προαιρετικό)" autocomplete="email">
+      <button class="btn btn-primary btn-block">Θέλω να με πάρετε τηλέφωνο</button>
+    </form>
+    <p class="fine">Δείγμα: η φόρμα δεν στέλνει στοιχεία. Στο κανονικό site θα έρχονται με email σε Βίκη και Αδαμαντία.</p>
+  </div>
+</div>
 <div class="modal" id="aboutModal" aria-hidden="true">
   <div class="modal-card about-card">
     <button class="icon-btn modal-x" data-close aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -122,7 +137,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

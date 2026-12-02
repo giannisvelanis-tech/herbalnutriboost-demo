@@ -346,3 +346,4 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .signup-pay b{color:#fff}
 .signup-after{font-size:13px!important;margin-bottom:12px}
 .signup-after a{color:var(--neon)}
+.lead-card form{display:grid;gap:10px;margin:16px 0 8px}
