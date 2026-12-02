@@ -319,7 +319,7 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .offers-top{margin-top:24px}
 .offer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .offer-card .offer-pic{display:block;aspect-ratio:4/5;background:#fff;overflow:hidden}
-.offer-card .offer-pic img{width:100%;height:100%;object-fit:contain;background:#f4f1e8}
+.offer-card .offer-pic img{width:100%;height:100%;object-fit:cover}
 .offer-mini{list-style:none;font-size:12.5px;color:#3b4a55;display:grid;gap:4px;margin:2px 0 6px}
 .offer-mini b{color:#10202c}
 .offer-mini .g b{color:#2e9e00}
