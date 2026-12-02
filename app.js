@@ -90,9 +90,19 @@ const card = p => `
 
 function nav() {
   const links = CATS.map(c => `<a href="#/c/${c.slug}" data-slug="${c.slug}">${c.name}</a>`).join('');
-  $('#catnavRow').innerHTML = `<a href="#/paketa" class="offers" data-slug="paketa">Πακέτα & Προσφορές</a>` + links;
+  $('#catnavRow').innerHTML = `<a href="#/paketa" class="offers" data-slug="paketa">Πακέτα & Προσφορές</a><a href="#/apotelesmata" class="offers2" data-slug="apotelesmata">Αποτελέσματα</a>` + links;
   $('#menuList').innerHTML = `<a href="#/paketa" style="color:var(--orange)">Πακέτα & Προσφορές <span>›</span></a>` +
-    CATS.map(c => `<a href="#/c/${c.slug}">${c.name} <span>›</span></a>`).join('');
+    `<a href="#/apotelesmata">Αποτελέσματα <span>›</span></a>` + CATS.map(c => `<a href="#/c/${c.slug}">${c.name} <span>›</span></a>`).join('');
+}
+// ---------- αποτελέσματα (φωτογραφίες πριν/μετά από την ομάδα, 2/12) ----------
+const RESULTS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `img/results/r${i}.jpg`);
+const resultsGrid = n => `<div class="results-grid">${RESULTS.slice(0, n).map(src => `<figure class="result"><img src="${src}" alt="Πριν και μετά" loading="lazy"></figure>`).join('')}</div>
+  <p class="results-note">Πραγματικές φωτογραφίες ανθρώπων που ακολούθησαν πρόγραμμα με προϊόντα Herbalife. Τα αποτελέσματα διαφέρουν από άτομο σε άτομο και συνδυάζονται με ισορροπημένη διατροφή και άσκηση.</p>`;
+function results() {
+  return `<div class="wrap">
+    <div class="crumbs"><a href="#/">Αρχική</a> › Αποτελέσματα</div>
+    <h1 class="page-title">Αποτελέσματα</h1><p style="color:var(--muted)">Ιστορίες ανθρώπων που ξεκίνησαν μαζί μας.</p>
+    <div class="section">${resultsGrid(9)}</div>${band}</div>`;
 }
 
 function hero() {
@@ -147,6 +157,7 @@ function home() {
   return `<div class="wrap">${hero()}
     <section class="section"><div class="section-head"><h2>Κατηγορίες</h2></div><div class="cat-grid">${tiles}</div></section>
     <section class="section"><div class="section-head"><h2>Τα πιο αγαπημένα</h2><a href="#/c/rofimata">Όλα τα ροφήματα →</a></div><div class="grid">${featured.map(card).join('')}</div></section>
+    <section class="section"><div class="section-head"><h2>Αποτελέσματα</h2><a href="#/apotelesmata">Δείτε όλα →</a></div>${resultsGrid(4)}</section>
     ${band}
     <section class="section">${trust}</section></div>`;
 }
@@ -223,6 +234,7 @@ function route() {
   if (a === 'c' && b) html = category(b);
   else if (a === 'p' && b) html = product(b);
   else if (a === 'paketa') html = packages();
+  else if (a === 'apotelesmata') html = results();
   else if (a === 's' && b) html = search(decodeURIComponent(b));
   else html = home();
   $('#app').innerHTML = html;
