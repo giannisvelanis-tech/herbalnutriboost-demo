@@ -108,25 +108,31 @@ function closeAll() {
 document.addEventListener('click', e => {
   if (e.target.closest('[data-menu-open]')) openPanel($('#menuDrawer'));
   if (e.target.closest('[data-cart-open]')) openPanel($('#cartDrawer'));
-  if (e.target.closest('[data-open-signup]')) { e.preventDefault(); openPanel($('#signupModal')); }
+  if (e.target.closest('[data-open-signup]')) { e.preventDefault(); if (LIGHT) { $('#lightForm').hidden = true; $('#lightChoice').hidden = false; } openPanel(signupPanel()); }
+  if (e.target.closest('[data-light-help]')) { $('#lightChoice').hidden = true; $('#lightForm').hidden = false; $('#lightForm input').focus(); }
+  if (e.target.closest('[data-light-self]')) { openPanel($('#signupModal')); }
   if (e.target.closest('[data-open-about]')) { e.preventDefault(); ss.set('hnb_about', 1); openPanel($('#aboutModal')); }
   // Αν κλείσει τα βήματα εγγραφής χωρίς να γραφτεί → παράθυρο για τα στοιχεία του (μία φορά ανά επίσκεψη)
   if ($('#signupModal').classList.contains('open') && (e.target.closest('#signupModal [data-close]') || e.target.id === 'signupModal' || e.target.id === 'scrim') && !ss.get('hnb_lead') && !ss.get('hnb_leadshown')) {
     closeAll(); ss.set('hnb_leadshown', 1); setTimeout(() => { if (!anyOpen()) openPanel($('#leadModal')); }, 300); return;
   }
-  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal' || e.target.id === 'aboutModal' || e.target.id === 'leadModal') closeAll();
+  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal' || e.target.id === 'aboutModal' || e.target.id === 'leadModal' || e.target.id === 'lightModal') closeAll();
   if (e.target.closest('#menuList a')) closeAll();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 $('#goForm').addEventListener('submit', e => { e.preventDefault(); ss.set('hnb_lead', 1); ss.set('hnb_joined', 1); clearTimeout(againTimer); window.open('https://www.myherbalife.gr', '_blank', 'noopener'); closeAll(); toast('Τέλεια! Συνέχισε στο myherbalife.gr (δείγμα: τα στοιχεία δεν στάλθηκαν)'); });
 document.addEventListener('click', e => { if (e.target.closest('.go-skip')) { ss.set('hnb_leadshown', 1); } }, true);
+$('#lightForm').addEventListener('submit', e => { e.preventDefault(); ss.set('hnb_lead', 1); ss.set('hnb_joined', 1); clearTimeout(againTimer); closeAll(); toast('Ευχαριστούμε! Θα σε πάρουμε σύντομα τηλέφωνο (δείγμα)'); });
 $('#leadForm').addEventListener('submit', e => { e.preventDefault(); ss.set('hnb_lead', 1); ss.set('hnb_joined', 1); clearTimeout(againTimer); closeAll(); toast('Ευχαριστούμε! Θα σε πάρουμε σύντομα τηλέφωνο (δείγμα)'); });
 $('#signupForm') && $('#signupForm').addEventListener('submit', e => { e.preventDefault(); closeAll(); ss.set('hnb_joined', 1); clearTimeout(againTimer); toast('Καλώς ήρθες! Το −25% ενεργοποιήθηκε (δείγμα)'); });
 // Το παράθυρο εγγραφής εμφανίζεται μόνο του, μία φορά ανά επίσκεψη
 // Παράθυρο εγγραφής: στην αρχή, και ξανά κατά την περιήγηση (έως 2 φορές ακόμα, 60″ μετά το κλείσιμο), εκτός αν έγινε εγγραφή
 const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
 const anyOpen = () => document.querySelector('.modal.open,.drawer.open');
-function showSignup() { if (ss.get('hnb_joined') || anyOpen()) return false; openPanel($('#signupModal')); return true; }
+// Εκδοχή εγγραφής: ?eggrafi=2 → ελαφριά (δύο επιλογές), αλλιώς πλήρης με τα βήματα
+const LIGHT = new URLSearchParams(location.search).get('eggrafi') === '2';
+const signupPanel = () => LIGHT ? $('#lightModal') : $('#signupModal');
+function showSignup() { if (ss.get('hnb_joined') || anyOpen()) return false; openPanel(signupPanel()); return true; }
 let againTimer;
 function scheduleAgain() {
   clearTimeout(againTimer);

@@ -353,3 +353,10 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .go-form input{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:var(--night-2);color:var(--ink);min-width:0}
 .go-skip{display:block;text-align:center;font-size:12.5px;color:var(--muted);text-decoration:underline;margin-top:8px}
 @media (max-width:480px){.go-row{grid-template-columns:1fr}}
+/* ελαφριά εγγραφή */
+.light-card{max-width:440px;text-align:center}
+.light-price{font-size:15px!important;color:var(--ink)!important;margin:6px 0 16px}
+.light-price b{color:var(--neon)}
+.light-choice{display:grid;gap:10px}
+.light-form{text-align:left;margin-top:4px}
+.light-form input{border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:var(--night-2);color:var(--ink)}
