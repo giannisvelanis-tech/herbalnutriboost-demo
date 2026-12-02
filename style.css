@@ -347,3 +347,9 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .signup-after{font-size:13px!important;margin-bottom:12px}
 .signup-after a{color:var(--neon)}
 .lead-card form{display:grid;gap:10px;margin:16px 0 8px}
+.go-form{display:grid;gap:8px;background:var(--night);border:1.5px solid var(--neon);border-radius:12px;padding:12px}
+.go-form b{font-size:13px;color:#fff;font-weight:600}
+.go-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go-form input{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:var(--night-2);color:var(--ink);min-width:0}
+.go-skip{display:block;text-align:center;font-size:12.5px;color:var(--muted);text-decoration:underline;margin-top:8px}
+@media (max-width:480px){.go-row{grid-template-columns:1fr}}

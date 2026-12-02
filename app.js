@@ -118,6 +118,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('#menuList a')) closeAll();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+$('#goForm').addEventListener('submit', e => { e.preventDefault(); ss.set('hnb_lead', 1); ss.set('hnb_joined', 1); clearTimeout(againTimer); window.open('https://www.myherbalife.gr', '_blank', 'noopener'); closeAll(); toast('Τέλεια! Συνέχισε στο myherbalife.gr (δείγμα: τα στοιχεία δεν στάλθηκαν)'); });
+document.addEventListener('click', e => { if (e.target.closest('.go-skip')) { ss.set('hnb_leadshown', 1); } }, true);
 $('#leadForm').addEventListener('submit', e => { e.preventDefault(); ss.set('hnb_lead', 1); ss.set('hnb_joined', 1); clearTimeout(againTimer); closeAll(); toast('Ευχαριστούμε! Θα σε πάρουμε σύντομα τηλέφωνο (δείγμα)'); });
 $('#signupForm') && $('#signupForm').addEventListener('submit', e => { e.preventDefault(); closeAll(); ss.set('hnb_joined', 1); clearTimeout(againTimer); toast('Καλώς ήρθες! Το −25% ενεργοποιήθηκε (δείγμα)'); });
 // Το παράθυρο εγγραφής εμφανίζεται μόνο του, μία φορά ανά επίσκεψη

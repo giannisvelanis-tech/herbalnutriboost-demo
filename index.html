@@ -7,7 +7,7 @@
 <title>Herbalnutriboost — Δείγμα e-shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -91,7 +91,12 @@
     </ol>
     <div class="signup-pay"><b>Πληρωμή μόνο online</b> με χρεωστική ή πιστωτική κάρτα (δική σου ή κάποιου δικού σου προσώπου): <b>41,80 €</b>.<br>Περιλαμβάνει θρεπτικό πρωτεϊνούχο ρόφημα (γεύση σοκολάτα), 1 smartshaker και 2 δοσομετρικά.</div>
     <p class="signup-after">Μετά μπορείς να παραγγείλεις αμέσως με 25% έκπτωση. Αν κολλήσεις κάπου, στείλε μας μήνυμα, φωνητικό ή screenshot στο <a href="tel:+306986892009">698 689 2009</a>.</p>
-    <a class="btn btn-primary btn-block" href="https://www.myherbalife.gr" target="_blank" rel="noopener">Πάμε στο myherbalife.gr</a>
+    <form id="goForm" class="go-form">
+      <b>Πριν πας, άφησε όνομα και κινητό, για να ξέρουμε ότι ξεκίνησες την εγγραφή και να σε βοηθήσουμε:</b>
+      <div class="go-row"><input required placeholder="Ονοματεπώνυμο" autocomplete="name"><input required type="tel" placeholder="Κινητό" autocomplete="tel"></div>
+      <button class="btn btn-primary btn-block">Συνέχεια στο myherbalife.gr</button>
+    </form>
+    <a class="go-skip" href="https://www.myherbalife.gr" target="_blank" rel="noopener">Συνέχεια χωρίς στοιχεία</a>
   </div>
 </div>
 
@@ -137,7 +142,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="data.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
