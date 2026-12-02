@@ -2,7 +2,7 @@
 const DISCOUNT = 0.25;
 const $ = (s, r = document) => r.querySelector(s);
 const eur = n => n.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-const byId = id => PRODUCTS.find(p => p.id === id);
+const byId = id => PRODUCTS.find(p => p.id === id) || (typeof OFFERS !== 'undefined' ? OFFERS.find(o => o.id === id) : undefined);
 const catName = slug => (CATS.find(c => c.slug === slug) || {}).name || '';
 const inCat = slug => PRODUCTS.filter(p => p.cat === slug);
 
@@ -16,6 +16,48 @@ const PACKAGES = [
     text: 'Ρόφημα, πρωτεΐνη σε σκόνη και μπάρες για ενδιάμεσα γεύματα.', items: ['4466', '0242', '3968'] },
 ];
 const pkgTotal = p => p.items.reduce((s, id) => s + byId(id).price, 0);
+// Προσφορές από την ομάδα (Viber 2/12, 21:5x). Σειρά: πρώτη τα 220 € (όπως ζήτησε η Αδαμαντία).
+// Τιμή προσφοράς σταθερή: δεν εφαρμόζεται πάνω της το −25% (δεν έχει ειπωθεί ότι ισχύει).
+const OFFERS = [
+  { id: 'o220', offer: true, img: 'img/offers/o220.jpg', price: 220, name: 'Πρόγραμμα 22 ημερών', tag: 'Η πλήρης λύση για εσένα',
+    buy: ['2 ροφήματα Formula 1 της επιλογής σας (στη φωτογραφία: σοκολάτα)', '1 ρόφημα βοτάνων (τσάι) της επιλογής σας', '1 αλόη', '1 κούτα πατατάκια (Protein Chips)'],
+    gift: ['Practical Blender με 4 ποτήρια διαφορετικού μεγέθους'] },
+  { id: 'o350', offer: true, img: 'img/offers/o350.jpg', price: 350, name: 'Μηνιαίο Πρόγραμμα', tag: 'Ένα ολοκληρωμένο πακέτο ευεξίας & γεύσης',
+    buy: ['3 ροφήματα Formula 1 της επιλογής σας', '1 τσάι με γεύση της επιλογής σας', '1 αλόη της επιλογής σας', 'Εδώδιμες ίνες της επιλογής σας'],
+    gift: ['1 κούτα με 10 πακέτα πατατάκια ή 1 κούτα με 14 μπαράκια', 'Ζυγαριά ή μιξεράκι'] },
+  { id: 'o139', offer: true, img: 'img/offers/o139.jpg', price: 139, name: 'Πρόγραμμα δύο 10 ημερών', tag: 'Δώρο το μιξεράκι',
+    buy: ['2 γεύσεις Formula 1 της επιλογής σας', '1 ρόφημα βοτάνων της επιλογής σας'],
+    gift: ['Μιξεράκι', '2 Protein Chips', '2 Protein Bars'] },
+  { id: 'o86', offer: true, img: 'img/offers/o86.jpg', price: 86, name: 'Ένα ρόφημα με το τσάι και δώρο', tag: 'Τιμή σοκ',
+    buy: ['1 ρόφημα Formula 1', '1 τσάι (ρόφημα βοτάνων)'],
+    gift: ['1 γυάλινο μπουκάλι με θήκη', '2 πατατάκια Herbalife (Protein Chips)', '2 μπαράκια Herbalife (Protein Bars)'] },
+];
+const offerCard = o => `<article class="card offer-card">
+    <a href="#/o/${o.id}" class="offer-pic"><img src="${o.img}" alt="${o.name}" loading="lazy"></a>
+    <div class="body"><span class="cat">Προσφορά</span><h3><a href="#/o/${o.id}">${o.name}</a></h3>
+      <ul class="offer-mini"><li><b>Αγοράζετε:</b> ${o.buy.join(' · ')}</li><li class="g"><b>Δώρο:</b> ${o.gift.join(' · ')}</li></ul>
+      <div class="prices"><span class="now">${eur(o.price)}</span><span class="member">τιμή προσφοράς</span></div>
+      <a class="btn btn-primary" href="#/o/${o.id}">Δείτε την προσφορά</a></div></article>`;
+const offersSection = () => `<section class="section offers-top"><div class="section-head"><h2>Προσφορές</h2><a href="#/paketa">Όλες οι προσφορές →</a></div>
+  <div class="offer-grid">${OFFERS.map(offerCard).join('')}</div></section>`;
+function offer(id) {
+  const o = OFFERS.find(x => x.id === id); if (!o) return home();
+  return `<div class="wrap"><div class="crumbs"><a href="#/">Αρχική</a> › <a href="#/paketa">Προσφορές</a> › ${o.name}</div>
+    <div class="product offer-page">
+      <div class="gallery offer-gallery"><img src="${o.img}" alt="${o.name}"></div>
+      <div>
+        <span class="about-eyebrow" style="text-align:left">Προσφορά · ${o.tag}</span>
+        <h1>${o.name}</h1>
+        <div class="price-box"><div class="row"><span>Τιμή προσφοράς</span><b>${eur(o.price)}</b></div></div>
+        <div class="offer-detail">
+          <h3>Τι αγοράζετε</h3><ul>${o.buy.map(x => `<li>${x}</li>`).join('')}</ul>
+          <h3 class="g">🎁 Τι παίρνετε δώρο</h3><ul class="g">${o.gift.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <button class="btn btn-primary btn-block" data-add="${o.id}">Στο καλάθι</button>
+        <p class="fine" style="margin-top:8px">Τις γεύσεις «της επιλογής σας» τις διαλέγετε στην παραγγελία ή μαζί μας στο τηλέφωνο.</p>
+      </div>
+    </div>${band}</div>`;
+}
 
 // ---------- καλάθι ----------
 const store = {
@@ -35,14 +77,15 @@ function renderCart() {
   const body = $('#cartBody');
   if (!n) { body.innerHTML = '<div class="cart-empty">Το καλάθι σου είναι άδειο.</div>'; return; }
   const total = cart.reduce((s, x) => s + byId(x.id).price * x.q, 0);
+  const discBase = cart.reduce((s, x) => s + (byId(x.id).offer ? 0 : byId(x.id).price * x.q), 0);
   body.innerHTML = cart.map(x => { const p = byId(x.id); return `
     <div class="cart-item"><img src="${p.img}" alt="">
       <div><h4>${p.name}</h4><small>${x.q} × ${eur(p.price)}</small></div>
       <button data-rm="${p.id}">Αφαίρεση</button></div>`; }).join('') + `
     <div class="cart-foot">
       <div class="row"><span>Σύνολο</span><b>${eur(total)}</b></div>
-      <div class="row save"><span>Με εγγραφή (−25%)</span><span>${eur(total * (1 - DISCOUNT))}</span></div>
-      <button class="btn btn-ghost" data-open-signup>Κάνε εγγραφή και κέρδισε ${eur(total * DISCOUNT)}</button>
+      <div class="row save"><span>Με εγγραφή (−25%)</span><span>${eur(total - discBase * DISCOUNT)}</span></div>
+      <button class="btn btn-ghost" data-open-signup>Κάνε εγγραφή και κέρδισε ${eur(discBase * DISCOUNT)}</button>
       <button class="btn btn-primary" onclick="toast('Δείγμα: εδώ ανοίγει η πληρωμή')">Ολοκλήρωση παραγγελίας</button>
     </div>`;
 }
@@ -107,8 +150,8 @@ const card = p => `
 
 function nav() {
   const links = CATS.map(c => `<a href="#/c/${c.slug}" data-slug="${c.slug}">${c.name}</a>`).join('');
-  $('#catnavRow').innerHTML = `<a href="#/paketa" class="offers" data-slug="paketa">Πακέτα & Προσφορές</a><a href="#/apotelesmata" class="offers2" data-slug="apotelesmata">Αποτελέσματα</a>` + links;
-  $('#menuList').innerHTML = `<a href="#/paketa" style="color:var(--orange)">Πακέτα & Προσφορές <span>›</span></a>` +
+  $('#catnavRow').innerHTML = `<a href="#/paketa" class="offers" data-slug="paketa">Προσφορές</a><a href="#/apotelesmata" class="offers2" data-slug="apotelesmata">Αποτελέσματα</a>` + links;
+  $('#menuList').innerHTML = `<a href="#/paketa" style="color:var(--orange)">Προσφορές <span>›</span></a>` +
     `<a href="#/apotelesmata">Αποτελέσματα <span>›</span></a>` + CATS.map(c => `<a href="#/c/${c.slug}">${c.name} <span>›</span></a>`).join('');
 }
 // ---------- αποτελέσματα (φωτογραφίες πριν/μετά από την ομάδα, 2/12) ----------
@@ -171,7 +214,7 @@ function home() {
   const tiles = CATS.map(c => { const first = inCat(c.slug)[0]; return `
     <a class="cat-tile" href="#/c/${c.slug}"><img src="${first.img}" alt=""><div><b>${c.name}</b><span>${inCat(c.slug).length} προϊόντα</span></div></a>`; }).join('');
   const featured = ['4468', '4466', '166K', '0006', '0242', '3968', '486K', '508K'].map(byId).filter(Boolean);
-  return `<div class="wrap">${hero()}
+  return `<div class="wrap">${offersSection()}
     <section class="section"><div class="section-head"><h2>Κατηγορίες</h2></div><div class="cat-grid">${tiles}</div></section>
     <section class="section"><div class="section-head"><h2>Τα πιο αγαπημένα</h2><a href="#/c/rofimata">Όλα τα ροφήματα →</a></div><div class="grid">${featured.map(card).join('')}</div></section>
     <section class="section"><div class="section-head"><h2>Αποτελέσματα</h2><a href="#/apotelesmata">Δείτε όλα →</a></div>${resultsGrid(4)}</section>
@@ -187,16 +230,9 @@ function category(slug) {
     <div class="grid">${list.map(card).join('')}</div></div>`;
 }
 function packages() {
-  const real = PACKAGES.filter(p => p.items);
-  return `<div class="wrap"><div class="crumbs"><a href="#/">Αρχική</a> › Πακέτα & Προσφορές</div>
-    <h1 class="page-title">Πακέτα & Προσφορές</h1><p style="color:var(--muted)">Έτοιμοι συνδυασμοί για να ξεκινήσεις εύκολα.</p>
-    <div class="grid" style="margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
-      ${real.map(p => `<article class="card"><div class="pic" style="display:flex;gap:4px">${p.items.map(id => `<img src="${byId(id).img}" style="width:33%" alt="">`).join('')}</div>
-        <div class="body"><span class="cat">Πακέτο</span><h3>${p.title}</h3><p style="font-size:14px;color:var(--muted)">${p.items.map(id => byId(id).name).join(' + ')}</p>
-        <div class="prices"><span class="now">${eur(pkgTotal(p))}</span><span class="member">${eur(pkgTotal(p) * (1 - DISCOUNT))} με εγγραφή</span></div>
-        <button class="btn btn-primary" data-addpkg="${p.key}">Στο καλάθι</button></div></article>`).join('')}
-      <article class="card" style="border:2px dashed var(--line);justify-content:center;align-items:center;padding:30px;text-align:center;color:var(--muted)">Εδώ μπαίνει το χριστουγεννιάτικο πακέτο σας</article>
-    </div></div>`;
+  return `<div class="wrap"><div class="crumbs"><a href="#/">Αρχική</a> › Προσφορές</div>
+    <h1 class="page-title">Προσφορές</h1><p style="color:var(--muted)">Έτοιμα προγράμματα με δώρο.</p>
+    <div class="offer-grid" style="margin-top:22px">${OFFERS.map(offerCard).join('')}</div></div>`;
 }
 let qty = 1;
 function product(id) {
@@ -251,6 +287,7 @@ function route() {
   if (a === 'c' && b) html = category(b);
   else if (a === 'p' && b) html = product(b);
   else if (a === 'paketa') html = packages();
+  else if (a === 'o' && b) html = offer(b);
   else if (a === 'apotelesmata') html = results();
   else if (a === 's' && b) html = search(decodeURIComponent(b));
   else html = home();

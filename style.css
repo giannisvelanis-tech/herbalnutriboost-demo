@@ -315,3 +315,20 @@ body{background:radial-gradient(1200px 500px at 50% -120px,#0f2a44 0%,var(--nigh
 .about-story{font-size:14.5px;color:var(--ink)!important}
 @media (max-width:700px){.band-pack img{width:96px;height:96px}.signup-pack{width:90px;height:90px}}
 .kbadge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff;background:linear-gradient(90deg,#0277b5,#06bff9);border-radius:999px;padding:2px 10px}
+/* ===== Προσφορές ===== */
+.offers-top{margin-top:24px}
+.offer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.offer-card .offer-pic{display:block;aspect-ratio:4/5;background:#fff;overflow:hidden}
+.offer-card .offer-pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.offer-mini{list-style:none;font-size:12.5px;color:#3b4a55;display:grid;gap:4px;margin:2px 0 6px}
+.offer-mini b{color:#10202c}
+.offer-mini .g b{color:#2e9e00}
+.offer-gallery{aspect-ratio:auto;padding:0;overflow:hidden}
+.offer-gallery img{width:100%;max-height:none}
+.offer-detail{background:var(--night-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+.offer-detail h3{font-size:16px;color:#fff;margin:4px 0 6px}
+.offer-detail h3.g{color:var(--neon);margin-top:14px}
+.offer-detail ul{padding-left:20px;display:grid;gap:4px;font-size:14.5px}
+.offer-detail ul.g li::marker{color:var(--neon)}
+@media (max-width:900px){.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.offer-mini{display:none}}
