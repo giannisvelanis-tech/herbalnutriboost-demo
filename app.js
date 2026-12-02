@@ -9,18 +9,18 @@ const inCat = slug => PRODUCTS.filter(p => p.cat === slug);
 // Πακέτα: η τιμή είναι το άθροισμα των προϊόντων τους (καμία επινοημένη έκπτωση)
 const PACKAGES = [
   { key: 'proino', cls: 's1', eyebrow: 'Πακέτο', title: 'Το πρωινό που σε κρατάει',
-    text: 'Θρεπτικό πρωτεϊνούχο ρόφημα, ρόφημα βοτάνων και χυμός αλόης: η καθημερινή βάση.', items: [1695, 1316, 1331] },
+    text: 'Θρεπτικό πρωτεϊνούχο ρόφημα, ρόφημα βοτάνων και χυμός αλόης: η καθημερινή βάση.', items: ['4468', '166K', '0006'] },
   { key: 'xmas', cls: 's3', eyebrow: 'Χριστουγεννιάτικη προσφορά', title: 'Το χριστουγεννιάτικο πακέτο σας',
     text: 'Εδώ μπαίνει το πακέτο που έχετε ετοιμάσει για τις γιορτές, με τη φωτογραφία και την τιμή του.', items: null },
   { key: 'protein', cls: 's2', eyebrow: 'Πακέτο', title: 'Περισσότερη πρωτεΐνη, κάθε μέρα',
-    text: 'Ρόφημα, πρωτεΐνη σε σκόνη και μπάρες για ενδιάμεσα γεύματα.', items: [1723, 1278, 1299] },
+    text: 'Ρόφημα, πρωτεΐνη σε σκόνη και μπάρες για ενδιάμεσα γεύματα.', items: ['4466', '0242', '3968'] },
 ];
 const pkgTotal = p => p.items.reduce((s, id) => s + byId(id).price, 0);
 
 // ---------- καλάθι ----------
 const store = {
-  get() { try { return JSON.parse(localStorage.getItem('hnb_cart') || '[]'); } catch { return []; } },
-  set(v) { try { localStorage.setItem('hnb_cart', JSON.stringify(v)); } catch {} },
+  get() { try { return JSON.parse(localStorage.getItem('hnb_cart2') || '[]'); } catch { return []; } },
+  set(v) { try { localStorage.setItem('hnb_cart2', JSON.stringify(v)); } catch {} },
 };
 let cart = store.get();
 function addToCart(id, q = 1) {
@@ -47,9 +47,9 @@ function renderCart() {
 }
 document.addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]');
-  if (rm) { cart = cart.filter(x => x.id !== +rm.dataset.rm); store.set(cart); renderCart(); }
+  if (rm) { cart = cart.filter(x => x.id !== rm.dataset.rm); store.set(cart); renderCart(); }
   const add = e.target.closest('[data-add]');
-  if (add) { e.preventDefault(); addToCart(+add.dataset.add); }
+  if (add) { e.preventDefault(); addToCart(add.dataset.add); }
   const addPkg = e.target.closest('[data-addpkg]');
   if (addPkg) { e.preventDefault(); PACKAGES.find(p => p.key === addPkg.dataset.addpkg).items.forEach(id => addToCart(id)); }
 });
@@ -81,7 +81,7 @@ const card = p => `
     <a href="#/p/${p.id}" class="pic"><img src="${p.img}" alt="${p.name}" loading="lazy"></a>
     <div class="body">
       <span class="cat">${catName(p.cat)}</span>
-      <h3><a href="#/p/${p.id}">${p.name}</a></h3>
+      <h3><a href="#/p/${p.id}">${p.name}</a></h3>${p.oos ? '<span class="oos">Εξαντλήθηκε</span>' : ''}
       <div class="prices"><span class="now">${eur(p.price)}</span><span class="member">${eur(p.price * (1 - DISCOUNT))} με εγγραφή</span></div>
       <button class="btn btn-primary" data-add="${p.id}">Στο καλάθι</button>
     </div>
@@ -142,7 +142,7 @@ const band = `<section class="section signup-band">
 function home() {
   const tiles = CATS.map(c => { const first = inCat(c.slug)[0]; return `
     <a class="cat-tile" href="#/c/${c.slug}"><img src="${first.img}" alt=""><div><b>${c.name}</b><span>${inCat(c.slug).length} προϊόντα</span></div></a>`; }).join('');
-  const featured = [1695, 1723, 1316, 1331, 1299, 1386, 1350, 4072].map(byId).filter(Boolean);
+  const featured = ['4468', '4466', '166K', '0006', '0242', '3968', '486K', '538K'].map(byId).filter(Boolean);
   return `<div class="wrap">${hero()}
     <section class="section"><div class="section-head"><h2>Κατηγορίες</h2></div><div class="cat-grid">${tiles}</div></section>
     <section class="section"><div class="section-head"><h2>Τα πιο αγαπημένα</h2><a href="#/c/rofimata">Όλα τα ροφήματα →</a></div><div class="grid">${featured.map(card).join('')}</div></section>
@@ -174,8 +174,10 @@ function product(id) {
   const p = byId(id); if (!p) return home();
   qty = 1;
   // «Μαζί με αυτό»: προτάσεις από άλλες κατηγορίες, κάτω από το προϊόν
-  const pairs = { rofimata: [1316, 1331, 1299, 1386], snacks: [1695, 1316, 1331, 1310], votana: [1331, 1695, 4072, 1338], aloi: [1316, 1695, 1399, 1404],
-    athlitiki: [1350, 1365, 2666, 1345], ines: [1695, 1331, 1404, 1316], simpliromata: [1695, 1331, 1386, 1376], peripoiisi: [1424, 1475, 1331, 1386] };
+  const pairs = { rofimata: ['166K', '0006', '3968', '0242'], snacks: ['4468', '166K', '0006', '012K'], votana: ['0006', '4468', '2554', '1800'],
+    aloi: ['166K', '4468', '0267', '173K'], athlitiki: ['403K', '1433', '486K', '3968'], ines: ['4468', '0006', '173K', '166K'],
+    simpliromata: ['4468', '0006', '0242', '1819'], hlskin: ['076K', '538K', '511K', '514K'], skin: ['076K', '538K', '0773', '2561'],
+    herbalaloe: ['0006', '514K', '2561', '2562'], dokimastiko: ['4468', '166K', '0006', '0M28'] };
   const rec = (pairs[p.cat] || []).filter(x => x !== p.id).map(byId).filter(Boolean).slice(0, 4);
   return `<div class="wrap">
     <div class="crumbs"><a href="#/">Αρχική</a> › <a href="#/c/${p.cat}">${catName(p.cat)}</a> › ${p.name}</div>
@@ -218,7 +220,7 @@ function route() {
   const [a, b] = h.split('/');
   let html;
   if (a === 'c' && b) html = category(b);
-  else if (a === 'p' && b) html = product(+b);
+  else if (a === 'p' && b) html = product(b);
   else if (a === 'paketa') html = packages();
   else if (a === 's' && b) html = search(decodeURIComponent(b));
   else html = home();
@@ -229,7 +231,7 @@ function route() {
   const add = $('#addQty');
   if (add) {
     document.querySelectorAll('[data-q]').forEach(btn => btn.onclick = () => { qty = Math.max(1, qty + +btn.dataset.q); $('#qtyN').textContent = qty; });
-    add.onclick = () => addToCart(+b, qty);
+    add.onclick = () => addToCart(b, qty);
   }
 }
 $('#searchInput').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) location.hash = '#/s/' + encodeURIComponent(e.target.value.trim()); });
