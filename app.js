@@ -28,7 +28,7 @@ const OFFERS = [
   { id: 'o139', offer: true, img: 'img/offers/o139.jpg', price: 139, name: 'Πρόγραμμα δύο 10 ημερών', tag: 'Δώρο το μιξεράκι',
     buy: ['2 γεύσεις Formula 1 της επιλογής σας', '1 ρόφημα βοτάνων της επιλογής σας'],
     gift: ['Μιξεράκι', '2 Protein Chips', '2 Protein Bars'] },
-  { id: 'o86', offer: true, img: 'img/offers/o86.jpg', price: 86, name: 'Ένα ρόφημα με το τσάι και δώρο', tag: 'Τιμή σοκ',
+  { id: 'o86', offer: true, img: 'img/offers/o86.jpg', price: 86, name: 'Αναγνωριστικό πακέτο', tag: 'Ένα ρόφημα με το τσάι και δώρο · Τιμή σοκ',
     buy: ['1 ρόφημα Formula 1', '1 τσάι (ρόφημα βοτάνων)'],
     gift: ['1 γυάλινο μπουκάλι με θήκη', '2 πατατάκια Herbalife (Protein Chips)', '2 μπαράκια Herbalife (Protein Bars)'] },
 ];
