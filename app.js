@@ -98,6 +98,7 @@ const card = p => `
     <a href="#/p/${p.id}" class="pic"><img src="${p.img}" alt="${p.name}" loading="lazy"></a>
     <div class="body">
       <span class="cat">${catName(p.cat)}</span>
+      ${p.cat === 'hlskin' ? '<span class="kbadge">Κορεατική σειρά</span>' : ''}
       <h3><a href="#/p/${p.id}">${p.name}</a></h3>${p.oos ? '<span class="oos">Εξαντλήθηκε</span>' : ''}
       ${p.price == null ? '<div class="prices"><span class="member">Η τιμή μπαίνει σύντομα</span></div>' : `<div class="prices"><span class="now">${eur(p.price)}</span><span class="member">${eur(p.price * (1 - DISCOUNT))} με εγγραφή</span></div>`}
       <button class="btn btn-primary" data-add="${p.id}"${p.price == null ? ' disabled style="opacity:.5"' : ''}>Στο καλάθι</button>
@@ -181,7 +182,7 @@ function category(slug) {
   const list = inCat(slug);
   return `<div class="wrap">
     <div class="crumbs"><a href="#/">Αρχική</a> › ${catName(slug)}</div>
-    <h1 class="page-title">${catName(slug)}</h1><p style="color:var(--muted)">${list.length} προϊόντα</p>
+    <h1 class="page-title">${catName(slug)}</h1><p style="color:var(--muted)">${(CATS.find(c => c.slug === slug) || {}).note ? CATS.find(c => c.slug === slug).note + " · " : ""}${list.length} προϊόντα</p>
     <div class="subcats">${CATS.map(c => `<a class="chip ${c.slug === slug ? 'on' : ''}" href="#/c/${c.slug}">${c.name}</a>`).join('')}</div>
     <div class="grid">${list.map(card).join('')}</div></div>`;
 }
