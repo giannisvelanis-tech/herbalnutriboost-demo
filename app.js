@@ -58,6 +58,7 @@ document.addEventListener('click', e => {
 // ---------- συρτάρια / modal ----------
 function openPanel(el) { closeAll(); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('on'); }
 function closeAll() {
+  if ($('#signupModal').classList.contains('open')) setTimeout(scheduleAgain, 0);
   document.querySelectorAll('.drawer.open,.modal.open').forEach(d => { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); });
   $('#scrim').classList.remove('on');
 }
@@ -65,13 +66,28 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-menu-open]')) openPanel($('#menuDrawer'));
   if (e.target.closest('[data-cart-open]')) openPanel($('#cartDrawer'));
   if (e.target.closest('[data-open-signup]')) { e.preventDefault(); openPanel($('#signupModal')); }
-  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal') closeAll();
+  if (e.target.closest('[data-open-about]')) { e.preventDefault(); ss.set('hnb_about', 1); openPanel($('#aboutModal')); }
+  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal' || e.target.id === 'aboutModal') closeAll();
   if (e.target.closest('#menuList a')) closeAll();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-$('#signupForm').addEventListener('submit', e => { e.preventDefault(); closeAll(); toast('Καλώς ήρθες! Το −25% ενεργοποιήθηκε (δείγμα)'); });
+$('#signupForm').addEventListener('submit', e => { e.preventDefault(); closeAll(); ss.set('hnb_joined', 1); clearTimeout(againTimer); toast('Καλώς ήρθες! Το −25% ενεργοποιήθηκε (δείγμα)'); });
 // Το παράθυρο εγγραφής εμφανίζεται μόνο του, μία φορά ανά επίσκεψη
-setTimeout(() => { let seen; try { seen = sessionStorage.getItem('hnb_pop'); sessionStorage.setItem('hnb_pop', 1); } catch {} if (!seen) openPanel($('#signupModal')); }, 2500);
+// Παράθυρο εγγραφής: στην αρχή, και ξανά κατά την περιήγηση (έως 2 φορές ακόμα, 60″ μετά το κλείσιμο), εκτός αν έγινε εγγραφή
+const ss = { get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
+const anyOpen = () => document.querySelector('.modal.open,.drawer.open');
+function showSignup() { if (ss.get('hnb_joined') || anyOpen()) return false; openPanel($('#signupModal')); return true; }
+let againTimer;
+function scheduleAgain() {
+  clearTimeout(againTimer);
+  const n = +(ss.get('hnb_pop_n') || 0);
+  if (ss.get('hnb_joined') || n >= 3) return;
+  againTimer = setTimeout(() => { if (showSignup()) ss.set('hnb_pop_n', n + 1); else scheduleAgain(); }, 60000);
+}
+setTimeout(() => { if (!ss.get('hnb_pop_n')) { if (showSignup()) ss.set('hnb_pop_n', 1); } else scheduleAgain(); }, 2500);
+// «Ποιοι είμαστε»: βγαίνει μία φορά όταν ο επισκέπτης ανοίξει άλλη σελίδα, και πάντα από το κουμπί κάτω αριστερά
+let pagesSeen = 0;
+function maybeAbout() { pagesSeen++; if (pagesSeen === 2 && !ss.get('hnb_about')) setTimeout(() => { if (!anyOpen()) { ss.set('hnb_about', 1); openPanel($('#aboutModal')); } }, 1500); }
 
 let tt;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
@@ -241,6 +257,7 @@ function route() {
   document.querySelectorAll('.catnav a').forEach(l => l.classList.toggle('active', l.dataset.slug === b || l.dataset.slug === a));
   window.scrollTo(0, 0);
   startHero();
+  maybeAbout();
   const add = $('#addQty');
   if (add) {
     document.querySelectorAll('[data-q]').forEach(btn => btn.onclick = () => { qty = Math.max(1, qty + +btn.dataset.q); $('#qtyN').textContent = qty; });
