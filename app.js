@@ -143,7 +143,9 @@ function scheduleAgain() {
 setTimeout(() => { if (!ss.get('hnb_pop_n')) { if (showSignup()) ss.set('hnb_pop_n', 1); } else scheduleAgain(); }, 2500);
 // «Ποιοι είμαστε»: βγαίνει μία φορά όταν ο επισκέπτης ανοίξει άλλη σελίδα, και πάντα από το κουμπί κάτω αριστερά
 let pagesSeen = 0;
-function maybeAbout() { pagesSeen++; if (pagesSeen === 2 && !ss.get('hnb_about')) setTimeout(() => { if (!anyOpen()) { ss.set('hnb_about', 1); openPanel($('#aboutModal')); } }, 1500); }
+// Ποτέ πάνω σε προϊόν ή προσφορά: εκεί ο επισκέπτης θέλει να δει το προϊόν
+const onProduct = () => /^#\/?(p|o)\//.test(location.hash);
+function maybeAbout() { pagesSeen++; if (pagesSeen >= 2 && !onProduct() && !ss.get('hnb_about')) setTimeout(() => { if (!anyOpen() && !onProduct() && !ss.get('hnb_about')) { ss.set('hnb_about', 1); openPanel($('#aboutModal')); } }, 1500); }
 
 let tt;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
