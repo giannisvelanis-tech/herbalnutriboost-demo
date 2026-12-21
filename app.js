@@ -116,7 +116,7 @@ document.addEventListener('click', e => {
   if ($('#signupModal').classList.contains('open') && (e.target.closest('#signupModal [data-close]') || e.target.id === 'signupModal' || e.target.id === 'scrim') && !ss.get('hnb_lead') && !ss.get('hnb_leadshown')) {
     closeAll(); ss.set('hnb_leadshown', 1); setTimeout(() => { if (!anyOpen()) openPanel($('#leadModal')); }, 300); return;
   }
-  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal' || e.target.id === 'aboutModal' || e.target.id === 'leadModal' || e.target.id === 'lightModal') closeAll();
+  if (e.target.closest('[data-close]') || e.target.id === 'scrim' || e.target.id === 'signupModal' || e.target.id === 'aboutModal' || e.target.id === 'leadModal' || e.target.id === 'lightModal' || e.target.id === 'newsModal') closeAll();
   if (e.target.closest('#menuList a')) closeAll();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
@@ -170,14 +170,15 @@ function nav() {
     `<a href="#/apotelesmata">Αποτελέσματα <span>›</span></a>` + CATS.map(c => `<a href="#/c/${c.slug}">${c.name} <span>›</span></a>`).join('');
 }
 // ---------- αποτελέσματα (φωτογραφίες πριν/μετά από την ομάδα, 2/12) ----------
-const RESULTS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `img/results/r${i}.jpg`);
-const resultsGrid = n => `<div class="results-grid">${RESULTS.slice(0, n).map(src => `<figure class="result"><img src="${src}" alt="Πριν και μετά" loading="lazy"></figure>`).join('')}</div>
+// r10: η φωτογραφία της Βίκυς (21/12), πρώτη και σε διπλό πλάτος γιατί είναι τετράγωνη
+const RESULTS = [10, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `img/results/r${i}.jpg`);
+const resultsGrid = n => `<div class="results-grid">${RESULTS.slice(0, n).map(src => `<figure class="result${src.endsWith('r10.jpg') ? ' wide' : ''}"><img src="${src}" alt="Πριν και μετά" loading="lazy"></figure>`).join('')}</div>
   <p class="results-note">Πραγματικές φωτογραφίες ανθρώπων που ακολούθησαν πρόγραμμα με προϊόντα Herbalife. Τα αποτελέσματα διαφέρουν από άτομο σε άτομο και συνδυάζονται με ισορροπημένη διατροφή και άσκηση.</p>`;
 function results() {
   return `<div class="wrap">
     <div class="crumbs"><a href="#/">Αρχική</a> › Αποτελέσματα</div>
     <h1 class="page-title">Αποτελέσματα</h1><p style="color:var(--muted)">Ιστορίες ανθρώπων που ξεκίνησαν μαζί μας.</p>
-    <div class="section">${resultsGrid(9)}</div>${band}</div>`;
+    <div class="section">${resultsGrid(RESULTS.length)}</div>${band}</div>`;
 }
 
 function hero() {
@@ -320,3 +321,17 @@ function route() {
 $('#searchInput').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) location.hash = '#/s/' + encodeURIComponent(e.target.value.trim()); });
 window.addEventListener('hashchange', route);
 nav(); renderCart(); route();
+
+// ---------- Newsletter −10% (κλήση 21/12): ζητάμε email με συγκατάθεση, δίνουμε 10% στην 1η παραγγελία ----------
+// Βγαίνει μία φορά ανά επίσκεψη, ~25″ μετά το άνοιγμα (αν είναι ανοιχτό άλλο παράθυρο, περιμένει να κλείσει)
+// και στον υπολογιστή όταν ο κέρσορας φεύγει προς τα πάνω (πάει να κλείσει την καρτέλα). Όχι ξανά αν έδωσε email.
+const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+function showNews() {
+  if (ls.get('hnb_news_done') || ss.get('hnb_news_shown')) return true;
+  if (anyOpen()) return false;
+  ss.set('hnb_news_shown', 1); openPanel($('#newsModal')); return true;
+}
+(function newsLoop(delay) { setTimeout(() => { if (!showNews()) newsLoop(5000); }, delay); })(25000);
+document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) showNews(); });
+$('#newsForm').addEventListener('submit', e => { e.preventDefault(); ls.set('hnb_news_done', 1); closeAll(); toast('Ευχαριστούμε! Ο κωδικός −10% έρχεται στο email σου (δείγμα)'); });
+document.addEventListener('click', e => { if (e.target.closest('[data-open-news]')) { e.preventDefault(); openPanel($('#newsModal')); } });

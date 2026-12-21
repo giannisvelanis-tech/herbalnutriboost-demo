@@ -7,7 +7,7 @@
 <title>Herbalnutriboost — Δείγμα e-shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -115,6 +115,22 @@
     <p class="fine">Δείγμα: η φόρμα δεν στέλνει στοιχεία. Στο κανονικό site θα έρχονται με email σε Βίκη και Αδαμαντία.</p>
   </div>
 </div>
+<div class="modal" id="newsModal" aria-hidden="true">
+  <div class="modal-card news-card">
+    <button class="icon-btn modal-x" data-close aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="news-burst">−10%</div>
+    <span class="news-eyebrow">Μόνο για όσους γραφτούν στα νέα μας</span>
+    <h2>Άφησε το email σου και πάρε 10% έκπτωση στην πρώτη σου παραγγελία</h2>
+    <p>Και κάθε μήνα πρώτος/η μαθαίνεις τις προσφορές μας.</p>
+    <form id="newsForm">
+      <input required type="email" placeholder="Το email σου" autocomplete="email">
+      <label class="news-consent"><input type="checkbox" required> Θέλω να λαμβάνω email με προσφορές και νέα. Μπορώ να διαγραφώ όποτε θέλω.</label>
+      <button class="btn btn-primary btn-block">Θέλω το 10%</button>
+    </form>
+    <button class="news-no" data-close>Όχι, ευχαριστώ</button>
+    <p class="fine">Δείγμα: η φόρμα δεν στέλνει στοιχεία. Στο κανονικό site ο κωδικός −10% έρχεται αμέσως με email.</p>
+  </div>
+</div>
 <div class="modal" id="lightModal" aria-hidden="true">
   <div class="modal-card light-card">
     <button class="icon-btn modal-x" data-close aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -161,7 +177,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="data.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
